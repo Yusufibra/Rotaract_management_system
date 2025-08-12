@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: #e6f2ff;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .finance-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  .finance-title {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+    color: #333;
+  }
+  .finance-card {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+  }
+  .finance-card h3 {
+    margin-bottom: 10px;
+    color: #004080;
+  }
+  .finance-card p {
+    margin: 5px 0;
+    font-size: 1.1em;
+  }
+  .finance-card button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .finance-card button:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<div class="finance-container">
+  <div class="finance-title">Finances Overview</div>
+
+  <div class="finance-card">
+    <h3>Paid Dues</h3>
+    <p>Total Paid: <strong>KES {{ paid_dues }}</strong></p>
+  </div>
+
+  <div class="finance-card">
+    <h3>Pending Dues</h3>
+    <p>Balance: <strong>KES {{ pending_dues }}</strong></p>
+    <button>Pay Now</button>
+  </div>
+
+  <div class="finance-card">
+    <h3>Donations</h3>
+    <p>Your Donations This Year: <strong>KES {{ donations }}</strong></p>
+    <button>Donate</button>
+  </div>
+
+  <div class="finance-card">
+    <h3>TRF Donations</h3>
+    <p>Club TRF Total: <strong>KES {{ trf_donations }}</strong></p>
+  </div>
+</div>
+{% endblock %}

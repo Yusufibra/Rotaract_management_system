@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Delete TRF Donation</h2>
+<p>Are you sure you want to delete this donation?</p>
+<p><strong>{{ donation.contributor_name }} - {{ donation.amount }}</strong></p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+    <a href="{% url 'trf_donations_list' %}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block content %}
+  <h2>My Notes</h2>
+  <a href="{% url 'add_note' %}">+ Add Note</a>
+  <ul>
+    {% for note in notes %}
+      <li><strong>{{ note.title }}</strong>: {{ note.content }} ({{ note.created_at }})</li>
+    {% endfor %}
+  </ul>
+  <div class="text-center mt-8">
+  <a href="{% url 'dashboard' %}" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+    Back to Dashboard
+  </a>
+</div>
+
+{% endblock %}

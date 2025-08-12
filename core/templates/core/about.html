@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div style="padding: 40px; text-align: center;">
+  <h2>About the Club</h2>
+  <p>Chartered in 2013, the Rotaract Club is committed to community service, leadership, and professional development. With the current 
+    president being President Norbert Kemboi.
+  </p>
+</div>
+
+<!-- Blue border and back button -->
+<div style="text-align: center; margin: 40px 0;">
+  <a href="{% url 'dashboard' %}" style="
+    background-color: #1e90ff; 
+    color: white; 
+    padding: 10px 20px; 
+    text-decoration: none; 
+    border-radius: 6px;
+    font-weight: bold;">
+    ← Back to Dashboard
+  </a>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  body {
+    background-color: #f0f8ff;
+    background-image: url("{% static 'core/images/dashboard.jpg' %}");
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .filters select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .events-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px auto;
+    max-width: 700px;
+  }
+
+  .event-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+  }
+
+  .event-card:hover {
+    transform: scale(1.01);
+  }
+
+  .event-details {
+    margin-top: 10px;
+    display: none;
+    font-size: 15px;
+    color: #555;
+  }
+
+  .event-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: maroon;
+  }
+
+  .event-time {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+
+  .btn-back {
+    background-color: skyblue;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+</style>
+
+<div class="filters">
+  <select id="typeFilter">
+    <option value="All">All Types</option>
+    <option value="Meeting">Meeting</option>
+    <option value="Fellowship">Fellowship</option>
+    <option value="Service">Service Project</option>
+  </select>
+
+  <select id="dateFilter">
+    <option value="All">All Dates</option>
+    <option value="ThisWeek">This Week</option>
+    <option value="ThisMonth">This Month</option>
+  </select>
+</div>
+
+<div class="events-container" id="eventsContainer">
+  {% for event in events %}
+    <div class="event-card" onclick="toggleDetails('{{ forloop.counter0 }}')">
+      <div class="event-title">{{ event.name }}</div>
+      <div class="event-time">{{ event.date }} at {{ event.time }}</div>
+      <div class="event-details" id="details-{{ forloop.counter0 }}">
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Coordinator:</strong> {{ event.coordinator }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p>No events found.</p>
+  {% endfor %}
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+  <a href="{% url 'dashboard' %}" class="btn-back">← Back to Dashboard</a>
+</div>
+
+<script>
+  function toggleDetails(index) {
+    const details = document.getElementById("details-" + index);
+    details.style.display = details.style.display === "block" ? "none" : "block";
+  }
+  
+</script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rotaract Club</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url("{% static 'core/images/background.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5); /* Dim overlay */
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .top-bar img {
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .top-bar h1 {
+            color: white;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .center-content h2 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            background-color: white;
+            color: #007bff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e6e6e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <!-- Top logo and name -->
+        <div class="top-bar">
+            <img src="{% static 'core/images/rotaract_logo.jpg' %}" alt="Rotaract Logo">
+            <h1>Rotaract Club</h1>
+        </div>
+
+        <!-- Centered content -->
+        <div class="center-content">
+            <h2>Welcome to the Rotaract Club Management System</h2>
+            <div class="button-group">
+                <a href="{% url 'login' %}" class="btn">Log In</a>
+                <a href="{% url 'signup' %}" class="btn">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

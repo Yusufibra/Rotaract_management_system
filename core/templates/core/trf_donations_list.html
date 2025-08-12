@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>TRF Donations</h2>
+
+{% if user.is_authenticated and user.role in 'admin president secretary' %}
+<a href="{% url 'add_trf_donation' %}">+ Add New Donation</a>
+{% endif %}
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Contributor</th>
+            <th>Amount</th>
+            <th>Date</th>
+            {% if user.role in 'admin president secretary' %}
+            <th>Actions</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for donation in donations %}
+        <tr>
+            <td>{{ donation.contributor_name }}</td>
+            <td>{{ donation.amount }}</td>
+            <td>{{ donation.date }}</td>
+            {% if user.role in 'admin president secretary' %}
+            <td>
+                <a href="{% url 'edit_trf_donation' donation.id %}">Edit</a> |
+                <a href="{% url 'delete_trf_donation' donation.id %}">Delete</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
